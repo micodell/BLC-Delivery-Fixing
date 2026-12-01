@@ -27,39 +27,86 @@ use Illuminate\Http\Request;
 
 class CreateRoomController extends Controller
 {
-    
     public function createRoom(Request $request)
     {
-         //dd($request->all());
-        // dd($request->input('mks.kota'));
-        // dd($request->input("mnd[LCL_price]"));
         $validatedData = $request->validate([
             'roomCode' => 'required|max:3',
             'roomDescription' => 'required|string|max:255',
             'numDays' => 'required|integer|min:1',
             'specialDays' => 'array',
             'specialDays.*' => 'integer|min:1',
-            'item1' => 'nullable|exists:items,id',
-            'item2' => 'nullable|exists:items,id',
-            'item3' => 'nullable|exists:items,id',
-            'warehouseSize' => 'required|integer',
-            'warehousePrice' => 'required|numeric',
-            'inventoryCost' => 'required|numeric',
-            'lateDeliveryCost' => 'required|numeric',
-            'earlyDeliveryCost' => 'required|numeric',
+            'item1' => 'required|exists:items,id',
+            'item2' => 'required|exists:items,id|different:item1',
+            'item3' => 'required|exists:items,id|different:item1|different:item2',
+            'warehouseSize' => 'required|integer|min:1',
+            'warehousePrice' => 'required|numeric|min:0.01',
+            'inventoryCost' => 'required|numeric|min:0.01',
+            'lateDeliveryCost' => 'required|numeric|min:0.01',
+            'earlyDeliveryCost' => 'required|numeric|min:0.01',
+            'playerCapital' => 'required|numeric|min:1',
+            'cardPerDays' => 'required|integer|min:1',
+            'mnd.LCL_volume_capacity' => 'required|numeric|min:0.01',
+            'mnd.LCL_weight_capacity' => 'required|numeric|min:0.01',
+            'mnd.LCL_price' => 'required|numeric|min:0.01',
+            'mnd.LCL_duration' => 'required|integer|min:1',
+            'mnd.FCL_volume_capacity' => 'required|numeric|min:0.01',
+            'mnd.FCL_weight_capacity' => 'required|numeric|min:0.01',
+            'mnd.FCL_price' => 'required|numeric|min:0.01',
+            'mnd.FCL_duration' => 'required|integer|min:1',
+            'mnd.udara_volume_capacity' => 'required|numeric|min:0.01',
+            'mnd.udara_weight_capacity' => 'required|numeric|min:0.01',
+            'mnd.udara_price' => 'required|numeric|min:0.01',
+            'mnd.udara_duration' => 'required|integer|min:1',
+            'banjar.LCL_volume_capacity' => 'required|numeric|min:0.01',
+            'banjar.LCL_weight_capacity' => 'required|numeric|min:0.01',
+            'banjar.LCL_price' => 'required|numeric|min:0.01',
+            'banjar.LCL_duration' => 'required|integer|min:1',
+            'banjar.FCL_volume_capacity' => 'required|numeric|min:0.01',
+            'banjar.FCL_weight_capacity' => 'required|numeric|min:0.01',
+            'banjar.FCL_price' => 'required|numeric|min:0.01',
+            'banjar.FCL_duration' => 'required|integer|min:1',
+            'banjar.udara_volume_capacity' => 'required|numeric|min:0.01',
+            'banjar.udara_weight_capacity' => 'required|numeric|min:0.01',
+            'banjar.udara_price' => 'required|numeric|min:0.01',
+            'banjar.udara_duration' => 'required|integer|min:1',
+            'mks.LCL_volume_capacity' => 'required|numeric|min:0.01',
+            'mks.LCL_weight_capacity' => 'required|numeric|min:0.01',
+            'mks.LCL_price' => 'required|numeric|min:0.01',
+            'mks.LCL_duration' => 'required|integer|min:1',
+            'mks.FCL_volume_capacity' => 'required|numeric|min:0.01',
+            'mks.FCL_weight_capacity' => 'required|numeric|min:0.01',
+            'mks.FCL_price' => 'required|numeric|min:0.01',
+            'mks.FCL_duration' => 'required|integer|min:1',
+            'mks.udara_volume_capacity' => 'required|numeric|min:0.01',
+            'mks.udara_weight_capacity' => 'required|numeric|min:0.01',
+            'mks.udara_price' => 'required|numeric|min:0.01',
+            'mks.udara_duration' => 'required|integer|min:1',
+            'loanValue1' => 'required|numeric|min:1',
+            'loanInterest1' => 'required|numeric|min:0.01',
+            'loanDue1' => 'required|integer|min:1',
+            'loanValue2' => 'required|numeric|min:1',
+            'loanInterest2' => 'required|numeric|min:0.01',
+            'loanDue2' => 'required|integer|min:1',
+            'loanValue3' => 'required|numeric|min:1',
+            'loanInterest3' => 'required|numeric|min:0.01',
+            'loanDue3' => 'required|integer|min:1',
+        ], [
+            'item2.different' => 'Item 2 tidak boleh sama dengan Item 1.',
+            'item3.different' => 'Item 3 tidak boleh sama dengan Item 1 atau Item 2.',
         ]);
 
+        $items = array_values(array_filter([
+            $validatedData['item1'] ?? null,
+            $validatedData['item2'] ?? null,
+            $validatedData['item3'] ?? null,
+        ]));
 
         $room = new Room();
         $room->room_id = $validatedData['roomCode'];
         $room->room_name = $validatedData['roomDescription'];
         $room->max_day = $validatedData['numDays'];
         $room->special_day = json_encode($validatedData['specialDays'] ?? []);
-        $room->item_chosen = json_encode([
-            $validatedData['item1'],
-            $validatedData['item2'],
-            $validatedData['item3'],
-        ]);
+        $room->item_chosen = json_encode($items);
         $room->warehouse_size = $validatedData['warehouseSize'];
         $room->warehouse_price = $validatedData['warehousePrice'];
         $room->late_delivery_charge = $validatedData['lateDeliveryCost'];
@@ -67,15 +114,13 @@ class CreateRoomController extends Controller
         $room->inventory_cost = $validatedData['inventoryCost'];
         $room->status = 0;
 
-        $machine1 = Machine::where('machine_item_index', $validatedData['item1'])->first();
-        $machine2 = Machine::where('machine_item_index', $validatedData['item2'])->first();
-        $machine3 = Machine::where('machine_item_index', $validatedData['item3'])->first();
-
-        $machineIndex = [
-            $machine1->id,
-            $machine2->id,
-            $machine3->id
-        ];
+        $machineIndex = [];
+        foreach ($items as $itemId) {
+            $machine = Machine::where('machine_item_index', $itemId)->first();
+            if ($machine) {
+                $machineIndex[] = $machine->id;
+            }
+        }
         $room->machine_chosen = json_encode($machineIndex);
         $room->start = 0;
         $room->finished = 0;
@@ -114,7 +159,6 @@ class CreateRoomController extends Controller
         $udara->pengiriman_duration = $request->input('mnd.udara_duration');
         $udara->save();
 
-
         // Banjar
         $lcl = new LCLDelivery();
         $lcl->room_id = $validatedData['roomCode'];
@@ -147,7 +191,7 @@ class CreateRoomController extends Controller
         $udara->pengiriman_duration = $request->input('banjar.udara_duration');
         $udara->save();
 
-        // Makasssar
+        // Makassar
         $lcl = new LCLDelivery();
         $lcl->room_id = $validatedData['roomCode'];
         $lcl->destination = 'Makassar';
@@ -200,23 +244,19 @@ class CreateRoomController extends Controller
         $loan3->loan_due = $request->input('loanDue3');
         $loan3->save();
 
-        // Generate Demand With Algortihms
-        $items = [
-            $validatedData['item1'],
-            $validatedData['item2'],
-            $validatedData['item3'],
-        ];
-
+        // Generate Demand With Algorithms
         $specialDays = $validatedData['specialDays'] ?? [];
         $hpp = [];
 
-
         foreach ($items as $item) {
             $query = Items::where('id', $item)->first();
-            $raw = json_decode($query->raw_item_needed, true);
+            $raw = json_decode($query->raw_item_needed ?? '[]', true) ?? [];
             $harga = 0;
             foreach ($raw as $r) {
-                $harga = $harga + RawItem::where('id', $r)->first()->raw_item_price;
+                $rawItem = RawItem::where('id', $r)->first();
+                if ($rawItem) {
+                    $harga += $rawItem->raw_item_price;
+                }
             }
             $hpp[] = $harga;
         }
@@ -329,28 +369,7 @@ class CreateRoomController extends Controller
             }
         }
 
-        $shortest_due_dates_per_city = [];
-        $largest_quantities_per_city = [];
-
-        // foreach ($cities as $city) {
-        //     foreach ($cities as $city) {
-        //         $shortest_due_dates_per_city[$city] = !empty($city_due_dates[$city]) ? min($city_due_dates[$city]) : null;
-        //         $largest_quantities_per_city[$city] = !empty($city_quantities[$city]) ? max($city_quantities[$city]) : null;
-        //     }
-        // }
-
-        // foreach ($demand_list as $demand) {
-        //     $city = $demand['destination'];
-        //     if ($demand['due_date'] === $shortest_due_dates_per_city[$city]) {
-        //         $demand['value'] = ($demand['value'] * 1.05);
-        //     }
-        //     if ($demand['quantity'] === $largest_quantities_per_city) {
-        //         $demand['value'] = ($demand['value'] * 1.05);
-        //     }
-        // }
-
         foreach ($demand_list as $demand) {
-            // dd($demand['destination']);
             $newDemand = new Demand();
             $newDemand->room_id = $roomCode;
             $newDemand->demand_id = $day . '_' . $demand['demand_id'];
@@ -393,8 +412,6 @@ class CreateRoomController extends Controller
             $hpp[] = $harga;
         }
 
-        // dd($hpp,$price);
-
         $ekspedisi = [
             [
                 'tujuan' => "Manado",
@@ -413,7 +430,7 @@ class CreateRoomController extends Controller
             ],
         ];
 
-        $this->generateDemand(111, 1, $numDays, 100, $ekspedisi, $items, $hpp, $price, $specialDays);
+        $this->generateDemand(111, 1, $numDays, 100, $ekspedisi, $items, $hpp, $specialDays);
     }
 
     public function destroy($roomCode)
@@ -453,7 +470,7 @@ class CreateRoomController extends Controller
             $p->save();
         }
 
-        $room->delete();        
+        $room->delete();
 
         return response()->json(['status' => 'success', 'message' => 'Room deleted successfully.']);
     }
