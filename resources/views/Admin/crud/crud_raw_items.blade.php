@@ -254,7 +254,7 @@
             var table = $('#rawItemsTable').DataTable({
                 processing: true,
                 serverSide: true,
-                ajax: '/blc-delivery/raw-items/data',
+                ajax: '//raw-items/data',
                 columns: [{
                         data: 'id',
                         name: 'id'
@@ -301,7 +301,7 @@
             $('#rawItemCreateForm').on('submit', function(e) {
                 e.preventDefault();
                 $.ajax({
-                    url: '/blc-delivery/raw-items/',
+                    url: '//raw-items/',
                     method: 'POST',
                     data: $(this).serialize(),
                     success: function(response) {
@@ -328,7 +328,7 @@
             // Edit Raw Item
             $(document).on('click', '.editRawItem', function() {
                 var id = $(this).data('id');
-                $.get('/blc-delivery/raw-items/' + id + '/edit', function(data) {
+                $.get('//raw-items/' + id + '/edit', function(data) {
                     $('#rawItemModal').modal('show');
                     $('#rawItemModalLabel').text('Edit Raw Item');
                     $('#rawItemId').val(data.id);
@@ -341,7 +341,7 @@
             $('#rawItemForm').on('submit', function(e) {
                 e.preventDefault();
                 var id = $('#rawItemId').val();
-                var url = id ? '/blc-delivery/raw-items/' + id : '/blc-delivery/raw-items/';
+                var url = id ? '//raw-items/' + id : '//raw-items/';
                 var method = id ? 'PUT' : 'POST';
 
                 $.ajax({
@@ -392,7 +392,7 @@
                 }).then((result) => {
                     if (result.isConfirmed) {
                         $.ajax({
-                            url: '/blc-delivery/raw-items/delete/' + id,
+                            url: '//raw-items/delete/' + id,
                             method: 'DELETE',
                             success: function(response) {
                                 table.ajax.reload();

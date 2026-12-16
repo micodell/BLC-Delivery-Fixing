@@ -4,8 +4,26 @@
         <button class="toggle-btn" type="button" aria-label="Toggle Sidebar">
             <i class="bi bi-chevron-left"></i>
         </button>
-        <a href="/blc-delivery">BLC Delivery</a>
+        <a href="/" class="delivery-brand" aria-label="BLC Delivery Player Dashboard">
+            <span class="delivery-brand-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 48" role="img"><path d="M4 8h34a4 4 0 0 1 4 4v4h9l9 10v12a3 3 0 0 1-3 3h-4a8 8 0 0 1-16 0H26a8 8 0 0 1-16 0H7a3 3 0 0 1-3-3V8Zm38 12v10h13v-2l-7-8h-6ZM18 44a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm27 0a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M10 15h22v4H10zm0 8h17v4H10z" class="delivery-brand-mark"/></svg>
+            </span>
+            <span class="delivery-brand-copy"><strong>BLC Delivery</strong><small>PLAYER DASHBOARD</small></span>
+        </a>
+        <style>
+            .sidebar-logo .delivery-brand { display:flex; align-items:center; gap:.65rem; text-decoration:none; }
+            .delivery-brand-icon { display:grid; place-items:center; width:2.6rem; height:2.6rem; flex:none; color:#60a5fa; filter:drop-shadow(0 0 7px rgba(34,211,238,.28)); transition:transform .25s ease; }
+            .delivery-brand:hover .delivery-brand-icon { transform:translateY(-2px) scale(1.06); }
+            .delivery-brand-icon svg { width:100%; fill:currentColor; }
+            .delivery-brand-icon .delivery-brand-mark { fill:#22d3ee; }
+            .delivery-brand-copy { display:flex; flex-direction:column; line-height:1.1; }
+            .delivery-brand-copy strong { font-size:1.18rem; font-weight:800; letter-spacing:-.03em; background:linear-gradient(90deg,#60a5fa,#67e8f9,#3b82f6); -webkit-background-clip:text; background-clip:text; color:transparent; }
+            .delivery-brand-copy small { margin-top:.25rem; color:#9ca3af; font-size:.58rem; font-weight:700; letter-spacing:.15em; }
+            #sidebar:not(.expand) .delivery-brand-copy { display:none; }
+        </style>
     </div>
+
+    @include('partials.sidebar_timestamp')
 
     {{-- Player Profile Section --}}
     <div class="player-profile">
@@ -26,7 +44,7 @@
     {{-- Navigation Menu --}}
     <ul class="sidebar-nav">
         <li class="sidebar-item">
-            <a href="/blc-delivery/player-lobby/{{ $room->room_id }}" 
+            <a href="/player-lobby/{{ $room->room_id }}" 
                class="sidebar-link {{ Request::is('player-lobby/'.$room->room_id) ? 'active' : '' }}">
                 <i class="bi bi-door-closed"></i>
                 <span>Room Profile</span>
@@ -34,7 +52,7 @@
         </li>
 
         <li class="sidebar-item">
-            <a href="/blc-delivery/player-lobby/{{ $room->room_id }}/calendar" 
+            <a href="/player-lobby/{{ $room->room_id }}/calendar" 
                class="sidebar-link {{ Request::is('player-lobby/'.$room->room_id.'/calendar') ? 'active' : '' }}">
                 <i class="bi bi-calendar"></i>
                 <span>Calendar</span>
@@ -42,7 +60,7 @@
         </li>
 
         <li class="sidebar-item">
-            <a href="/blc-delivery/player-lobby/{{ $room->room_id }}/playerProfile" 
+            <a href="/player-lobby/{{ $room->room_id }}/playerProfile" 
                class="sidebar-link {{ $room->status == 1 ? 'able' : 'disabled' }} 
                               {{ Request::is('player-lobby/'.$room->room_id.'/playerProfile') ? 'active' : '' }}">
                 <i class="bi bi-box"></i>
@@ -51,7 +69,7 @@
         </li>
 
         <li class="sidebar-item">
-            <a href="/blc-delivery/player-lobby/{{ $room->room_id }}/warehouseMachine" 
+            <a href="/player-lobby/{{ $room->room_id }}/warehouseMachine" 
                class="sidebar-link {{ $room->status == 1 ? 'able' : 'disabled' }} 
                               {{ Request::is('player-lobby/'.$room->room_id.'/warehouseMachine') ? 'active' : '' }}">
                 <i class="bi bi-cart"></i>
@@ -60,7 +78,7 @@
         </li>
 
         <li class="sidebar-item">
-            <a href="/blc-delivery/player-lobby/{{ $room->room_id }}/production" 
+            <a href="/player-lobby/{{ $room->room_id }}/production" 
                class="sidebar-link {{ ($room->status == 1 && $player->produce == 1) ? 'able' : 'disabled' }} 
                               {{ Request::is('player-lobby/'.$room->room_id.'/production') ? 'active' : '' }}">
                 <i class="bi bi-hammer"></i>
@@ -69,7 +87,7 @@
         </li>
 
         <li class="sidebar-item">
-            <a href="/blc-delivery/player-lobby/{{ $room->room_id }}/marketIntelligence" 
+            <a href="/player-lobby/{{ $room->room_id }}/marketIntelligence" 
                class="sidebar-link {{ Request::is('player-lobby/'.$room->room_id.'/marketIntelligence') ? 'active' : '' }}">
                 <i class="bi bi-book"></i>
                 <span>Market Intelligence</span>
@@ -77,7 +95,7 @@
         </li>
 
         <li class="sidebar-item">
-            <a href="/blc-delivery/player-lobby/{{ $room->room_id }}/listOfDemands" 
+            <a href="/player-lobby/{{ $room->room_id }}/listOfDemands" 
                class="sidebar-link {{ $room->status == 1 ? 'able' : 'disabled' }} 
                               {{ Request::is('player-lobby/'.$room->room_id.'/listOfDemands') ? 'active' : '' }}">
                 <i class="bi bi-file-text"></i>
@@ -86,7 +104,7 @@
         </li>
 
         <li class="sidebar-item">
-            <a href="/blc-delivery/player-lobby/{{ $room->room_id }}/payingOffDebt" 
+            <a href="/player-lobby/{{ $room->room_id }}/payingOffDebt" 
                class="sidebar-link {{ $room->status == 1 ? 'able' : 'disabled' }} 
                               {{ Request::is('player-lobby/'.$room->room_id.'/payingOffDebt') ? 'active' : '' }}">
                 <i class="bi bi-credit-card"></i>

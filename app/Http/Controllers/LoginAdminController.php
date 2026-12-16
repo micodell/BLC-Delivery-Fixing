@@ -21,7 +21,7 @@ class LoginAdminController extends Controller
         if (Auth::guard('administrator')->attempt($creds)){
             $request->session()->regenerate();
 
-            return redirect()->intended('/blc-delivery/manageRoom');  
+            return redirect()->intended('/manageRoom');  
         }
 
         return back()->with('loginError', 'Login Failed');
@@ -32,6 +32,6 @@ class LoginAdminController extends Controller
         
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect('/blc-delivery');
+        return redirect('/');
     }
 }

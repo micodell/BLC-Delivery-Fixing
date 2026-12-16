@@ -27,7 +27,7 @@
             <div class="card-icon"><i class="bi bi-door-open"></i></div>
             <h4 class="card-title">Create New Room</h4>
         </div>
-        <form action="/blc-delivery/createRoom" method="POST">
+        <form action="//createRoom" method="POST">
             @csrf
             <!-- Room Number and Room Description (Row 1) -->
             <div class="form-group mt-2">
@@ -442,7 +442,7 @@
                             <td>{{ $room->start == 0 ? 'Not Yet Started' : 'Ongoing' }}</td>
                             <td>{{ $room->total_players }}</td>
                             <td class="text-center">
-                            <a href="/blc-delivery/lobby/{{ $room->room_id }}">
+                            <a href="/lobby/{{ $room->room_id }}">
                                     <button class="btn btn-secondary" type="button">
                                         <i class="bi bi-eye"></i>
                                     </button>
@@ -497,7 +497,7 @@
 
                 // Make the AJAX request
                 $.ajax({
-                    url: '/blc-delivery/deleteRoom/' + roomId,
+                    url: '//deleteRoom/' + roomId,
                     method: 'DELETE',
                     data: {
                         _token: '{{ csrf_token() }}'

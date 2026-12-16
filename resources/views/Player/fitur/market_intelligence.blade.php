@@ -480,7 +480,7 @@ BLC Delivery | Market Intelligence
         window.Echo.channel('player-remove')
             .listen('.PlayerRemoveEvent', (event) => {
                 if (event.playerUsername == playerUsername) {
-                    window.location.href = '/blc-delivery/homePlayer';
+                    window.location.href = '/homePlayer';
                 }
                 if (event.roomId == roomId) {
                     datatable.ajax.reload();
@@ -504,7 +504,7 @@ BLC Delivery | Market Intelligence
                     });
 
                     setTimeout(() => {
-                        window.location.href = `/blc-delivery/player-lobby/${roomId}`;
+                        window.location.href = `//player-lobby/${roomId}`;
                     }, 5000);
                 }
             });
@@ -514,7 +514,7 @@ BLC Delivery | Market Intelligence
                 if (event.playerUsername == playerUsername && event.roomId == roomId) {
 
                     $.ajax({
-                        url: '/blc-delivery/updateRevenue',
+                        url: '//updateRevenue',
                         method: 'POST',
                         data: {
                             player_id: playerUsername,
@@ -557,7 +557,7 @@ BLC Delivery | Market Intelligence
                     });
 
                     setTimeout(() => {
-                        window.location.href = `/blc-delivery/player-lobby/${roomId}`;
+                        window.location.href = `//player-lobby/${roomId}`;
                     }, 5000);
                 }
             });
@@ -578,7 +578,7 @@ BLC Delivery | Market Intelligence
                     });
 
                     setTimeout(() => {
-                        window.location.href = `/blc-delivery/player-lobby/${roomId}`;
+                        window.location.href = `//player-lobby/${roomId}`;
                     }, 5000);
                 }
             });
@@ -600,7 +600,7 @@ BLC Delivery | Market Intelligence
                     });
 
                     setTimeout(() => {
-                        window.location.href = `/blc-delivery/player-lobby/${roomId}`;
+                        window.location.href = `//player-lobby/${roomId}`;
                     }, 5000);
                 }
             });
@@ -621,7 +621,7 @@ BLC Delivery | Market Intelligence
                     });
 
                     setTimeout(() => {
-                        window.location.href = '/blc-delivery/homePlayer';;
+                        window.location.href = '/homePlayer';;
                     }, 5000);
                 }
             });

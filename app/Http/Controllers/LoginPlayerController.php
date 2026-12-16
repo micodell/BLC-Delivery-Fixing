@@ -21,7 +21,7 @@ class LoginPlayerController extends Controller
         if (Auth::guard('player')->attempt($creds)){
             $request->session()->regenerate();
 
-            return redirect()->intended('/blc-delivery/homePlayer');  
+            return redirect()->intended('/homePlayer');  
         }
 
         return back()->with('loginError', 'Login Failed');
@@ -32,6 +32,6 @@ class LoginPlayerController extends Controller
         
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect('/blc-delivery');
+        return redirect('/');
     }
 }

@@ -2,9 +2,10 @@
 <html lang="en">
 
 <head>
+    <link rel="icon" type="image/png" href="{{ asset('assets/BLCLogoCircle.png') }}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BLC Delivery | Login Player</title>
+    <title>BLC Delivery | Player</title>
 
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -240,7 +241,7 @@
             </div>
             @endif
 
-            <form action="/blc-delivery/loginPlayer" method="post">
+            <form action="/loginPlayer" method="post">
                 @csrf
                 <div class="form-floating">
                     <input type="text" class="form-control" id="player_username" name="player_username"
@@ -266,7 +267,7 @@
             </form>
 
             <div class="admin-link">
-                <a href="/blc-delivery/loginAdmin">
+                <a href="/loginAdmin">
                     <i class="bi bi-person"></i>
                     BLC Administrator?
                 </a>

@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="icon" type="image/png" href="{{ asset('assets/BLCLogoCircle.png') }}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BLC Delivery | Join Lobby</title>
+    <title>BLC Delivery | Player</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
@@ -26,7 +27,7 @@
             </div>
         @endif
 
-        <form action="/blc-delivery/joinRoom" method="POST" id="joinForm">
+        <form action="/joinRoom" method="POST" id="joinForm">
             @csrf
             <div class="room-code-group">
                 <label for="roomCode">Enter Room Code</label>

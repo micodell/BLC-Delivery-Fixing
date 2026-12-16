@@ -368,7 +368,7 @@
             formData.set('item_price', cleanPrice);
 
             $.ajax({
-                url: '/blc-delivery/createItem',
+                url: '//createItem',
                 method: 'POST',
                 data: formData,
                 processData: false,
@@ -416,7 +416,7 @@
         }).then((result) => {
             if (result.isConfirmed) {
                 $.ajax({
-                    url: `/blc-delivery/deleteItem/${itemId}`,
+                    url: `//deleteItem/${itemId}`,
                     method: 'DELETE',
                     data: {
                         itemId: itemId,

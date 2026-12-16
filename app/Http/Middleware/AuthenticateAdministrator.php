@@ -17,7 +17,7 @@ class AuthenticateAdministrator
     public function handle(Request $request, Closure $next)
     {
         if (!Auth::guard('administrator')->check()){
-            return redirect('/blc-delivery/loginAdmin');
+            return redirect('/loginAdmin');
         }
         return $next($request);
     }
