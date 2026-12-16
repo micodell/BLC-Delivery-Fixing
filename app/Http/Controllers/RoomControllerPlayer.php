@@ -37,7 +37,7 @@ class RoomControllerPlayer extends Controller
 
         if (Auth::guard('player')->user()->room_id != $roomCode){
             $roomCode = Auth::guard('player')->user()->room_id;
-            return redirect("//playerLobby/{$roomCode}");
+            return redirect("/playerLobby/{$roomCode}");
         }
 
         if ($room->finished == 1) {
@@ -63,7 +63,7 @@ class RoomControllerPlayer extends Controller
         
         if (Auth::guard('player')->user()->room_id != $roomCode){
             $roomCode = Auth::guard('player')->user()->room_id;
-            return redirect("//playerLobby/{$roomCode}/warehouseMachine");
+            return redirect("/playerLobby/{$roomCode}/warehouseMachine");
         }
 
         $room = Room::where('room_id', $roomCode)->first();
@@ -169,7 +169,7 @@ class RoomControllerPlayer extends Controller
 
         if (Auth::guard('player')->user()->room_id != $roomCode){
             $roomCode = Auth::guard('player')->user()->room_id;
-            return redirect("//playerLobby/{$roomCode}/calendar");
+            return redirect("/playerLobby/{$roomCode}/calendar");
         }
 
         $room = Room::where('room_id', $roomCode)->first();
@@ -198,7 +198,7 @@ class RoomControllerPlayer extends Controller
 
         if (Auth::guard('player')->user()->room_id != $roomCode){
             $roomCode = Auth::guard('player')->user()->room_id;
-            return redirect("//playerLobby/{$roomCode}/playerProfile");
+            return redirect("/playerLobby/{$roomCode}/playerProfile");
         }
 
         $room = Room::where('room_id', $roomCode)->first();
@@ -317,7 +317,7 @@ class RoomControllerPlayer extends Controller
 
         if (Auth::guard('player')->user()->room_id != $roomCode){
             $roomCode = Auth::guard('player')->user()->room_id;
-            return redirect("//playerLobby/{$roomCode}/production");
+            return redirect("/playerLobby/{$roomCode}/production");
         }
 
         $room = Room::where('room_id', $roomCode)->first();
@@ -424,7 +424,7 @@ class RoomControllerPlayer extends Controller
 
         if (Auth::guard('player')->user()->room_id != $roomCode){
             $roomCode = Auth::guard('player')->user()->room_id;
-            return redirect("//playerLobby/{$roomCode}/listOfDemands");
+            return redirect("/playerLobby/{$roomCode}/listOfDemands");
         }
 
         $room = Room::where('room_id', $roomCode)->first();
@@ -474,7 +474,7 @@ class RoomControllerPlayer extends Controller
 
         if (Auth::guard('player')->user()->room_id != $roomCode){
             $roomCode = Auth::guard('player')->user()->room_id;
-            return redirect("//playerLobby/{$roomCode}/marketIntelligence");
+            return redirect("/playerLobby/{$roomCode}/marketIntelligence");
         }
 
         $room = Room::where('room_id', $roomCode)->first();
@@ -582,7 +582,7 @@ class RoomControllerPlayer extends Controller
 
         if (Auth::guard('player')->user()->room_id != $roomCode){
             $roomCode = Auth::guard('player')->user()->room_id;
-            return redirect("//playerLobby/{$roomCode}/payingOffDebt");
+            return redirect("/playerLobby/{$roomCode}/payingOffDebt");
         }
 
         $room = Room::where('room_id', $roomCode)->first();
@@ -604,7 +604,7 @@ class RoomControllerPlayer extends Controller
 
         if (Auth::guard('player')->user()->room_id != $roomCode){
             $roomCode = Auth::guard('player')->user()->room_id;
-            return redirect("//playerLobby/{$roomCode}/deliveredDemand");
+            return redirect("/playerLobby/{$roomCode}/deliveredDemand");
         }
 
         return view('Player.fitur.delivered_demand', [
@@ -629,7 +629,7 @@ class RoomControllerPlayer extends Controller
 
         if (Auth::guard('player')->user()->room_id != $roomCode){
             $roomCode = Auth::guard('player')->user()->room_id;
-            return redirect("//playerLobby/{$roomCode}/purchasedRawItems");
+            return redirect("/playerLobby/{$roomCode}/purchasedRawItems");
         }
 
         $room = Room::where('room_id', $roomCode)->first();
@@ -698,7 +698,7 @@ class RoomControllerPlayer extends Controller
 
         if (Auth::guard('player')->user()->room_id != $roomCode){
             $roomCode = Auth::guard('player')->user()->room_id;
-            return redirect("//playerLobby/{$roomCode}/transactionReceipt");
+            return redirect("/playerLobby/{$roomCode}/transactionReceipt");
         }
 
         $room = Room::where('room_id', $roomCode)->first();

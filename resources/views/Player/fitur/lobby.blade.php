@@ -185,7 +185,7 @@ BLC Delivery | Lobby
             processing: true,
             serverSide: true,
             ajax: {
-                url: `//api/players/${roomId}`,
+                url: `/api/players/${roomId}`,
                 type: 'GET',
                 dataSrc: 'data',
             },
@@ -215,7 +215,7 @@ BLC Delivery | Lobby
                 if (event.playerUsername == playerUsername && event.roomId == roomId) {
 
                     $.ajax({
-                        url: '//updateRevenue',
+                        url: '/updateRevenue',
                         method: 'POST',
                         data: {
                             player_id: playerUsername,
@@ -278,7 +278,7 @@ BLC Delivery | Lobby
                     });
 
                     setTimeout(() => {
-                        window.location.href = `//player-lobby/${roomId}`;
+                        window.location.href = `/player-lobby/${roomId}`;
                     }, 5000);
                 }
             });
@@ -299,7 +299,7 @@ BLC Delivery | Lobby
                     });
 
                     setTimeout(() => {
-                        window.location.href = `//player-lobby/${roomId}`;
+                        window.location.href = `/player-lobby/${roomId}`;
                     }, 5000);
                 }
             });
@@ -320,7 +320,7 @@ BLC Delivery | Lobby
                     });
 
                     setTimeout(() => {
-                        window.location.href = `//player-lobby/${roomId}`;
+                        window.location.href = `/player-lobby/${roomId}`;
                     }, 5000);
                 }
             });
@@ -342,7 +342,7 @@ BLC Delivery | Lobby
                     });
 
                     setTimeout(() => {
-                        window.location.href = `//player-lobby/${roomId}`;
+                        window.location.href = `/player-lobby/${roomId}`;
                     }, 5000);
                 }
             });

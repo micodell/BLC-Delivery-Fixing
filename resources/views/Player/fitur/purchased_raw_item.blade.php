@@ -280,7 +280,7 @@ BLC Delivery | Purchased Raw Item
                 if (event.playerUsername == playerUsername && event.roomId == roomId) {
 
                     $.ajax({
-                        url: '//updateRevenue',
+                        url: '/updateRevenue',
                         method: 'POST',
                         data: {
                             player_id: playerUsername,
@@ -323,7 +323,7 @@ BLC Delivery | Purchased Raw Item
                     });
 
                     setTimeout(() => {
-                        window.location.href = `//player-lobby/${roomId}`;
+                        window.location.href = `/player-lobby/${roomId}`;
                     }, 5000);
                 }
             });
@@ -344,7 +344,7 @@ BLC Delivery | Purchased Raw Item
                     });
 
                     setTimeout(() => {
-                        window.location.href = `//player-lobby/${roomId}`;
+                        window.location.href = `/player-lobby/${roomId}`;
                     }, 5000);
                 }
             });
@@ -366,7 +366,7 @@ BLC Delivery | Purchased Raw Item
                     });
 
                     setTimeout(() => {
-                        window.location.href = `//player-lobby/${roomId}`;
+                        window.location.href = `/player-lobby/${roomId}`;
                     }, 5000);
                 }
             });

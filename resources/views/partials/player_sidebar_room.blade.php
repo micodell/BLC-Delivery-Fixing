@@ -6,11 +6,32 @@
                 <i class="lni lni-grid-alt"></i>
             </button>
             <div class="sidebar-logo">
-                <span class="hide-menu">Hide this bar</span>
+                <a class="player-room-brand" href="/homePlayer" aria-label="BLC Delivery Player Dashboard">
+                    <span class="player-room-brand-icon" aria-hidden="true">
+                        <svg viewBox="0 0 64 48"><path d="M4 8h34a4 4 0 0 1 4 4v4h9l9 10v12a3 3 0 0 1-3 3h-4a8 8 0 0 1-16 0H26a8 8 0 0 1-16 0H7a3 3 0 0 1-3-3V8Zm38 12v10h13v-2l-7-8h-6ZM18 44a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm27 0a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M10 15h22v4H10zm0 8h17v4H10z" class="player-room-brand-mark"/></svg>
+                    </span>
+                    <span class="player-room-brand-copy"><strong>BLC Delivery</strong><small>PLAYER DASHBOARD</small></span>
+                </a>
             </div>
         </div>
 
     </div>
+
+    <style>
+        .player-room-brand { display:flex; align-items:center; gap:.6rem; text-decoration:none; }
+        .player-room-brand-icon { display:grid; place-items:center; width:2.35rem; height:2.35rem; flex:none; color:#60a5fa; filter:drop-shadow(0 0 7px rgba(34,211,238,.25)); transform:rotate(-8deg); transition:transform .2s ease; }
+        .player-room-brand:hover .player-room-brand-icon { transform:rotate(-8deg) translateY(-2px) scale(1.06); }
+        .player-room-brand-icon svg { display:block; width:100%; height:100%; fill:currentColor; }
+        .player-room-brand-mark { fill:#22d3ee; }
+        .player-room-brand-copy { display:flex; flex-direction:column; line-height:1.1; }
+        .player-room-brand-copy strong { background:linear-gradient(90deg,#60a5fa,#67e8f9,#3b82f6); -webkit-background-clip:text; background-clip:text; color:transparent; font-size:1.05rem; font-weight:800; letter-spacing:-.03em; }
+        .player-room-brand-copy small { margin-top:.22rem; color:#94a3b8; font-size:.52rem; font-weight:700; letter-spacing:.13em; }
+        #sidebar:not(.expand) .player-room-brand { display:flex !important; justify-content:center; }
+        #sidebar:not(.expand) .player-room-brand-icon { display:grid !important; }
+        #sidebar:not(.expand) .player-room-brand-icon svg,
+        #sidebar:not(.expand) .player-room-brand-icon path { display:block !important; }
+        #sidebar:not(.expand) .player-room-brand-copy { display:none !important; }
+    </style>
 
     @include('partials.sidebar_timestamp')
 

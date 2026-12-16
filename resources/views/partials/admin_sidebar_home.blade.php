@@ -6,7 +6,7 @@
         </button>
         <div class="sidebar-logo">
             <a href="#" class="delivery-brand mt-2" aria-label="BLC Delivery Admin Dashboard">
-                <span class="delivery-brand-icon" aria-hidden="true"><svg viewBox="0 0 64 48"><path d="M4 8h34a4 4 0 0 1 4 4v4h9l9 10v12a3 3 0 0 1-3 3h-4a8 8 0 0 1-16 0H26a8 8 0 0 1-16 0H7a3 3 0 0 1-3-3V8Zm38 12v10h13v-2l-7-8h-6ZM18 44a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm27 0a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M10 15h22v4H10zm0 8h17v4H10z" class="delivery-brand-mark"/></svg></span>
+                <span class="delivery-brand-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 3 5 13.5v21L24 45l19-10.5v-21L24 3Zm0 4.6 12.9 7.1L24 21.8l-12.9-7.1L24 7.6ZM9 18l13 7.1v14L9 32V18Zm17 21.1v-14L39 18v14L26 39.1Z"/><path d="M21.5 17.2 26 19.7v6.1l-4.5-2.5z" class="delivery-brand-mark"/></svg></span>
                 <span class="delivery-brand-copy"><strong>BLC Delivery</strong><small>ADMIN DASHBOARD</small></span>
             </a>
             <style>
@@ -23,7 +23,7 @@
         </div>
     </div>
 
-    @include('partials.sidebar_timestamp')
+    @include('partials.sidebar_timestamp', ['theme' => 'dark'])
 
     <!-- Admin Profile Section with transition -->
     <!-- Admin Profile Section -->

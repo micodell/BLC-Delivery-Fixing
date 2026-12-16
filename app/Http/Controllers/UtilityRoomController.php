@@ -257,8 +257,10 @@ class UtilityRoomController extends Controller
             $playerQuantityMachine = json_decode($p->machine_capacity, true) ?? [];
 
             for ($i = 0; $i < count($machineChosen); $i++) {
-                $machinePrice = Machine::where('id', $machineChosen[$i])->first()->machine_price;
-                $evaluatedMachineValue = $$machinePrice * ($playerQuantityMachine[$i] ?? 0) * 0.05;
+                $machinePrice = Machine::where('id', $machineChosen[$i])->value('machine_price');
+                if ($machinePrice !== null) {
+                    $evaluatedMachineValue += $machinePrice * ($playerQuantityMachine[$i] ?? 0) * 0.05;
+                }
             }
 
             $demand = Demand::where('player_username', $p->player_username)

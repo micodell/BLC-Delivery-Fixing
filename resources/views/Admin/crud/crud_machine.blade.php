@@ -231,7 +231,7 @@
                 const formData = new FormData(this);
 
                 $.ajax({
-                    url: '//createMachine',
+                    url: '/createMachine',
                     method: 'POST',
                     data: formData,
                     processData: false, // Tambahkan ini
@@ -285,7 +285,7 @@
                     if (result.isConfirmed) {
                         // Add your delete logic here
                         $.ajax({
-                            url: `//deleteMachine/${machineId}`,
+                            url: `/deleteMachine/${machineId}`,
                             method: 'DELETE',
                             success: function(response) {
                                 if (response.status === 'success') {
@@ -320,7 +320,7 @@
             }).then((result) => {
                 if (result.isConfirmed) {
                     $.ajax({
-                        url: `//deleteMachine/${machineId}`,
+                        url: `/deleteMachine/${machineId}`,
                         method: 'DELETE',
                         data: {
                             machineId: machineId,

@@ -27,7 +27,7 @@
             <div class="card-icon"><i class="bi bi-door-open"></i></div>
             <h4 class="card-title">Create New Room</h4>
         </div>
-        <form action="//createRoom" method="POST">
+        <form action="/createRoom" method="POST">
             @csrf
             <!-- Room Number and Room Description (Row 1) -->
             <div class="form-group mt-2">
@@ -497,7 +497,7 @@
 
                 // Make the AJAX request
                 $.ajax({
-                    url: '//deleteRoom/' + roomId,
+                    url: '/deleteRoom/' + roomId,
                     method: 'DELETE',
                     data: {
                         _token: '{{ csrf_token() }}'

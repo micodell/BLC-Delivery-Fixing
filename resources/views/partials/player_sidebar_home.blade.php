@@ -11,15 +11,22 @@
             <span class="delivery-brand-copy"><strong>BLC Delivery</strong><small>PLAYER DASHBOARD</small></span>
         </a>
         <style>
-            .sidebar-logo .delivery-brand { display:flex; align-items:center; gap:.65rem; text-decoration:none; }
-            .delivery-brand-icon { display:grid; place-items:center; width:2.6rem; height:2.6rem; flex:none; color:#60a5fa; filter:drop-shadow(0 0 7px rgba(34,211,238,.28)); transition:transform .25s ease; }
-            .delivery-brand:hover .delivery-brand-icon { transform:translateY(-2px) scale(1.06); }
-            .delivery-brand-icon svg { width:100%; fill:currentColor; }
-            .delivery-brand-icon .delivery-brand-mark { fill:#22d3ee; }
-            .delivery-brand-copy { display:flex; flex-direction:column; line-height:1.1; }
-            .delivery-brand-copy strong { font-size:1.18rem; font-weight:800; letter-spacing:-.03em; background:linear-gradient(90deg,#60a5fa,#67e8f9,#3b82f6); -webkit-background-clip:text; background-clip:text; color:transparent; }
-            .delivery-brand-copy small { margin-top:.25rem; color:#9ca3af; font-size:.58rem; font-weight:700; letter-spacing:.15em; }
-            #sidebar:not(.expand) .delivery-brand-copy { display:none; }
+            #sidebar .sidebar-logo { display:flex; align-items:center; gap:.55rem; min-height:4.8rem; margin:0; padding:.65rem .75rem; border-bottom:1px solid rgba(148,163,184,.18); }
+            #sidebar .sidebar-logo .delivery-brand { display:flex; align-items:center; gap:.65rem; min-width:0; text-decoration:none; }
+            #sidebar .delivery-brand-icon { display:grid; place-items:center; width:2.6rem; height:2.6rem; flex:none; color:#60a5fa; filter:drop-shadow(0 0 7px rgba(34,211,238,.28)); transform:rotate(-8deg); transition:transform .25s ease; }
+            #sidebar .delivery-brand:hover .delivery-brand-icon { transform:rotate(-8deg) translateY(-2px) scale(1.06); }
+            #sidebar .delivery-brand-icon svg { display:block; width:100%; height:100%; fill:currentColor; }
+            #sidebar .delivery-brand-icon .delivery-brand-mark { fill:#22d3ee; }
+            #sidebar .delivery-brand-copy { display:flex; flex-direction:column; line-height:1.1; }
+            #sidebar .delivery-brand-copy strong { font-size:1.18rem; font-weight:800; letter-spacing:-.03em; background:linear-gradient(90deg,#60a5fa,#67e8f9,#3b82f6); -webkit-background-clip:text; background-clip:text; color:transparent; }
+            #sidebar .delivery-brand-copy small { margin-top:.25rem; color:#cbd5e1; font-size:.58rem; font-weight:700; letter-spacing:.15em; }
+            #sidebar:not(.expand) .sidebar-logo { display:flex !important; flex-direction:column; justify-content:center; gap:.15rem; width:70px; min-height:6rem; padding:.4rem 0; }
+            #sidebar:not(.expand) .sidebar-logo .toggle-btn { display:flex !important; justify-content:center; width:42px; min-height:38px; padding:.45rem; }
+            #sidebar:not(.expand) .sidebar-logo .delivery-brand { display:flex !important; justify-content:center; width:36px; height:36px; }
+            #sidebar:not(.expand) .delivery-brand-icon { display:grid !important; width:30px; height:30px; }
+            #sidebar:not(.expand) .delivery-brand-icon svg,
+            #sidebar:not(.expand) .delivery-brand-icon path { display:block !important; }
+            #sidebar:not(.expand) .delivery-brand-copy { display:none !important; }
         </style>
     </div>
 

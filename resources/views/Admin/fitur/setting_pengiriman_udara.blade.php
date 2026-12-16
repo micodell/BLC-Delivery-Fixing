@@ -316,7 +316,7 @@ Air Delivery | Room {{ $room->room_id }}
             var playerUsername = $(this).val();
             if (playerUsername) {
                 $.ajax({
-                    url: '//getDemands',
+                    url: '/getDemands',
                     method: 'POST',
                     data: {
                         player_username: playerUsername,
@@ -370,7 +370,7 @@ Air Delivery | Room {{ $room->room_id }}
                     console.log(playerUsername, demandId);
 
                     $.ajax({
-                        url: '//kirimUdara',
+                        url: '/kirimUdara',
                         method: 'POST',
                         data: {
                             player_username: playerUsername,

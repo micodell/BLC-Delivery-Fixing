@@ -267,7 +267,7 @@ BLC Delivery | Calendar
                 if (event.playerUsername == playerUsername && event.roomId == roomId) {
 
                     $.ajax({
-                        url: '//updateRevenue',
+                        url: '/updateRevenue',
                         method: 'POST',
                         data: {
                             player_id: playerUsername,
@@ -310,7 +310,7 @@ BLC Delivery | Calendar
                     });
 
                     setTimeout(() => {
-                        window.location.href = `//player-lobby/${roomId}`;
+                        window.location.href = `/player-lobby/${roomId}`;
                     }, 5000);
                 }
             });
@@ -331,7 +331,7 @@ BLC Delivery | Calendar
                     });
 
                     setTimeout(() => {
-                        window.location.href = `//player-lobby/${roomId}`;
+                        window.location.href = `/player-lobby/${roomId}`;
                     }, 5000);
                 }
             });
@@ -352,7 +352,7 @@ BLC Delivery | Calendar
                     });
 
                     setTimeout(() => {
-                        window.location.href = `//player-lobby/${roomId}`;
+                        window.location.href = `/player-lobby/${roomId}`;
                     }, 5000);
                 }
             });
@@ -374,7 +374,7 @@ BLC Delivery | Calendar
                     });
 
                     setTimeout(() => {
-                        window.location.href = `//player-lobby/${roomId}`;
+                        window.location.href = `/player-lobby/${roomId}`;
                     }, 5000);
                 }
             });
